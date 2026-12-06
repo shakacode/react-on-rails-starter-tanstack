@@ -82,15 +82,15 @@ client-reference path needs. Rspack is the only configured bundler.
 
 | Component | Version |
 | --- | --- |
-| React on Rails / Pro (Ruby gems) | `17.3.0.rc.0` / `17.3.0.rc.0` |
-| React on Rails / Pro / node renderer (npm) | `17.3.0-rc.0` |
+| React on Rails / Pro (Ruby gems) | `17.3.0` / `17.3.0` |
+| React on Rails / Pro / node renderer (npm) | `17.3.0` |
 | React on Rails RSC | `19.3.2` |
 | React, React DOM, React server DOM | `19.3.1` |
 | Shakapacker / Shakapacker Rspack | `10.3.2` |
 | Rails | `8.1.x` |
 | Language / tooling | TypeScript, pnpm |
 
-This revision validates React on Rails `17.3.0.rc.0`. Stable deployments can use `17.2.1` until final promotion.
+This revision runs the stable React on Rails `17.3.0` release.
 
 Shakapacker and Shakapacker Rspack remain independently pinned at `10.3.2`.
 

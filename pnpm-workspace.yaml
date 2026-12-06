@@ -21,7 +21,7 @@ overrides:
 # These newly published React on Rails releases are intentional for this starter.
 minimumReleaseAgeExclude:
   - react-on-rails-rsc@19.3.2
-  - react-on-rails-pro-node-renderer@17.3.0-rc.0
-  - react-on-rails-pro@17.3.0-rc.0
-  - react-on-rails@17.3.0-rc.0
+  - react-on-rails-pro-node-renderer@17.3.0
+  - react-on-rails-pro@17.3.0
+  - react-on-rails@17.3.0
   - js-yaml@4.3.2
