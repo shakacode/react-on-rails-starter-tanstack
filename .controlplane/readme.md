@@ -229,7 +229,7 @@ bin/test-cpflow-github-flow ruby /path/to/control-plane-flow/bin/cpflow
 This repo is locked at runtime by the generated workflow wrapper GitHub ref, not
 by the gem alone. The wrappers pin their `uses:` refs to the full commit SHA
 behind the upstream `control-plane-flow` release, with the reviewed tag kept in
-a trailing comment, such as `@6aa575780f2d9175755881b79cbb3253adbc9c1f # v6.0.1`.
+a trailing comment, such as `@4c1d987d66e3f9707d7628235ffdb0dfa6a5d266 # v6.2.0`.
 GitHub loads the reusable workflow and cpflow's composite actions from that
 commit, so this repository checks in no `.github/actions/cpflow-*` copies.
 Downstream wrappers should not pass a duplicate `control_plane_flow_ref` input.
@@ -247,7 +247,7 @@ To move to a newer stable `cpflow` release when generated templates changed:
    wrappers to replace, then reapply this repo's production parity
    customization in `cpflow-promote-staging-to-production.yml`.
 3. Pin the wrappers to the release's verified commit with
-   `bin/pin-cpflow-github-ref --version v6.0.1 <40-character-sha>`.
+   `bin/pin-cpflow-github-ref --version v6.2.0 <40-character-sha>`.
 4. Leave `CPFLOW_VERSION` unset.
 5. Run `bin/test-cpflow-github-flow`.
 
@@ -255,7 +255,7 @@ If the generated files are already current and only the upstream ref needs to
 move, run:
 
 ```sh
-bin/pin-cpflow-github-ref --version v6.0.1 6aa575780f2d9175755881b79cbb3253adbc9c1f
+bin/pin-cpflow-github-ref --version v6.2.0 4c1d987d66e3f9707d7628235ffdb0dfa6a5d266
 ```
 
 When testing unreleased `control-plane-flow` changes before a release, pin the

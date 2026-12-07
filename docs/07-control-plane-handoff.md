@@ -73,7 +73,7 @@ staging-only flag should not be copied to production.
 ## Current State
 
 - `main` includes the cpflow GitHub Actions wrappers pinned to
-  `shakacode/control-plane-flow` at the `v6.0.1` commit.
+  `shakacode/control-plane-flow` at the `v6.2.0` commit.
 - PR #11 merged with squash commit
   `85a2bff7cbeb8d89ae39ca1d9f1d4a64ffd49964`.
 - The PR review app deploy passed on commit
@@ -244,7 +244,7 @@ by the local Ruby gem alone. This repo pins each wrapper to the release's full
 commit SHA and keeps the reviewed tag in a comment:
 
 ```yaml
-uses: shakacode/control-plane-flow/.github/workflows/<workflow>.yml@6aa575780f2d9175755881b79cbb3253adbc9c1f # v6.0.1
+uses: shakacode/control-plane-flow/.github/workflows/<workflow>.yml@4c1d987d66e3f9707d7628235ffdb0dfa6a5d266 # v6.2.0
 ```
 
 Leave `CPFLOW_VERSION` unset. cpflow accepts that override only when the
