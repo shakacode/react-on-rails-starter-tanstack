@@ -3,13 +3,33 @@ name: rails
 spec:
   type: standard
   containers:
-    - name: rails
-      cpu: 50m
-      memory: 64Mi
-      image: "{{APP_IMAGE_LINK}}"
-      ports:
-        - number: 3000
-          protocol: http
+  - name: rails
+    cpu: 50m
+    memory: 64Mi
+    image: "{{APP_IMAGE_LINK}}"
+    ports:
+    - number: 3000
+      protocol: http
+  - name: late
+    cpu: 50m
+    memory: 64Mi
+    image: mirror.gcr.io/library/busybox:1.37
+    command: sh
+    args:
+    - "-c"
+    - rm -f /tmp/ready; trap 'exit 0' TERM; (sleep 35; touch /tmp/ready) & while :;
+      do sleep 1; done
+    readinessProbe:
+      exec:
+        command:
+        - sh
+        - "-c"
+        - test -f /tmp/ready
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 2
+      successThreshold: 1
+      failureThreshold: 30
   defaultOptions:
     autoscaling:
       minScale: 1
@@ -18,5 +38,6 @@ spec:
     timeoutSeconds: 60
   firewallConfig:
     external:
-      inboundAllowCIDR: [0.0.0.0/0]
+      inboundAllowCIDR:
+      - 0.0.0.0/0
       outboundAllowCIDR: []

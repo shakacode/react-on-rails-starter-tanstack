@@ -3,13 +3,28 @@ name: cache
 spec:
   type: standard
   containers:
-    - name: cache
-      cpu: 50m
-      memory: 64Mi
-      image: "public.ecr.aws/docker/library/redis:7-alpine"
-      ports:
-        - number: 6379
-          protocol: tcp
+  - name: cache
+    cpu: 50m
+    memory: 64Mi
+    image: public.ecr.aws/docker/library/redis:7-alpine
+    ports:
+    - number: 6379
+      protocol: tcp
+    command: sh
+    args:
+    - "-c"
+    - rm -f /tmp/ready; (sleep 35; touch /tmp/ready) & exec redis-server
+    readinessProbe:
+      exec:
+        command:
+        - sh
+        - "-c"
+        - test -f /tmp/ready
+      initialDelaySeconds: 1
+      periodSeconds: 2
+      timeoutSeconds: 2
+      successThreshold: 1
+      failureThreshold: 30
   defaultOptions:
     autoscaling:
       minScale: 1
