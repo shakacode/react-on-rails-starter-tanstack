@@ -1,0 +1,22 @@
+kind: workload
+name: cache
+spec:
+  type: standard
+  containers:
+    - name: cache
+      cpu: 50m
+      memory: 64Mi
+      image: "public.ecr.aws/docker/library/redis:7-alpine"
+      ports:
+        - number: 6379
+          protocol: tcp
+  defaultOptions:
+    autoscaling:
+      minScale: 1
+      maxScale: 1
+    capacityAI: false
+    timeoutSeconds: 60
+  firewallConfig:
+    external:
+      inboundAllowCIDR: []
+      outboundAllowCIDR: []

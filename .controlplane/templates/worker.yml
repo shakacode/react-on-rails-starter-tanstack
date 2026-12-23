@@ -4,12 +4,11 @@ spec:
   type: standard
   containers:
     - name: worker
-      cpu: 200m
-      inheritEnv: true
+      cpu: 50m
+      memory: 64Mi
       image: "{{APP_IMAGE_LINK}}"
-      memory: 512Mi
-      args:
-        - ./bin/jobs
+      command: sh
+      args: ["-c", "trap \"exit 0\" TERM; while :; do sleep 1; done"]
   defaultOptions:
     autoscaling:
       minScale: 1
@@ -18,6 +17,5 @@ spec:
     timeoutSeconds: 60
   firewallConfig:
     external:
-      outboundAllowCIDR:
-        - 0.0.0.0/0
-  identityLink: "{{APP_IDENTITY_LINK}}"
+      inboundAllowCIDR: []
+      outboundAllowCIDR: []

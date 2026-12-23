@@ -17,6 +17,10 @@ on:
         description: Authenticated internal handoff; manual values are rejected
         required: false
         type: string
+      rollout:
+        description: Enable the control-plane-flow#563 review_app_rollout option
+        type: boolean
+        default: true
 
 permissions:
   actions: write
@@ -39,7 +43,10 @@ jobs:
        github.event.issue.pull_request &&
        contains(fromJson('["+review-app-deploy","+review-app-deploy\n","+review-app-deploy\r\n"]'), github.event.comment.body) &&
        contains(fromJson('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
-    uses: shakacode/control-plane-flow/.github/workflows/cpflow-deploy-review-app.yml@4c1d987d66e3f9707d7628235ffdb0dfa6a5d266 # v6.2.0
+    uses: shakacode/control-plane-flow/.github/workflows/cpflow-deploy-review-app.yml@47077b62e6c0c03b6acee1c769e04747ebf85b44
+    with:
+      # Recovery options are on except for an explicit default-off dispatch.
+      review_app_rollout: ${{ (github.event_name != 'workflow_dispatch' || inputs.rollout) && '{"location":"aws-us-east-2","images":{"rails":"rails","worker":"worker"},"dependencies":["cache"]}' || '' }}
     secrets:
       CPLN_TOKEN_STAGING: ${{ secrets.CPLN_TOKEN_STAGING }}
       REVIEW_APP_DOCKER_BUILD_SECRETS: ${{ secrets.REVIEW_APP_DOCKER_BUILD_SECRETS }}

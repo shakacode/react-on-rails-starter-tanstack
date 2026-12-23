@@ -2,16 +2,36 @@ name: Cleanup Stale Review Apps
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 0 * * *"
+    inputs:
+      record_stops:
+        description: Record recoverable stops instead of deleting
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 jobs:
+  # Refuse to sweep unless the prefix matches exactly one app: this test's own.
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CPLN_TOKEN: ${{ secrets.CPLN_TOKEN_STAGING }}
+          CPLN_ORG: ${{ vars.CPLN_ORG_STAGING }}
+          OVERRIDE: ${{ vars.REVIEW_APP_PREFIX }}
+        run: |
+          set -euo pipefail
+          [[ -z "$OVERRIDE" && "$GITHUB_REF" == refs/heads/jg/test-cpflow-563-review-recovery ]]
+          npm install --silent --global @controlplane/cli@3.11.0
+          names="$(cpln gvc query --org "$CPLN_ORG" -o json --prop "name~cf563t-aafe9a0a" | jq -r '.items[].name')"
+          printf 'Matching apps:\n%s\n' "$names"
+          [[ "$names" =~ ^cf563t-aafe9a0a-[1-9][0-9]*$ ]]
+
   cleanup:
-    # Cleanup targets the current inferred review-app prefix. If you changed
-    # naming conventions, manually delete review apps under the old prefix.
-    uses: shakacode/control-plane-flow/.github/workflows/cpflow-cleanup-stale-review-apps.yml@4c1d987d66e3f9707d7628235ffdb0dfa6a5d266 # v6.2.0
+    needs: guard
+    uses: shakacode/control-plane-flow/.github/workflows/cpflow-cleanup-stale-review-apps.yml@47077b62e6c0c03b6acee1c769e04747ebf85b44
+    with:
+      record_stops: ${{ inputs.record_stops }}
     secrets:
       CPLN_TOKEN_STAGING: ${{ secrets.CPLN_TOKEN_STAGING }}
