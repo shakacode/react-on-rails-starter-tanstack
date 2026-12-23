@@ -93,6 +93,7 @@ Advanced optional variables:
 | `CPLN_CLI_VERSION` | Pin only when Control Plane CLI compatibility requires it. |
 | `CPFLOW_VERSION` | Runtime gem override. Leave unset: the wrappers are pinned to a commit SHA, and cpflow accepts this override only with a release-tag pin. |
 | `PRODUCTION_ENV_PARITY_IGNORED_NAMES` | Space-separated staging-only GVC/workload env names ignored by production promotion parity checks. Defaults to `ALLOW_DEMO_SEED`. |
+| `ENV_PARITY_CHECK` | Defaults to `true`. `false` turns off the whole staging/production variable name check during promotion; for a single staging-only name, use `PRODUCTION_ENV_PARITY_IGNORED_NAMES` instead. |
 
 ## Control Plane Setup
 
