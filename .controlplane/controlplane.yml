@@ -10,7 +10,7 @@ apps:
     use_digest_image_ref: true
     stale_app_image_deployed_days: 0
     image_retention_days: 7
-    setup_app_templates: [app, rails, worker, cache]
+    setup_app_templates: [app, rails, worker, cache, mailer]
     one_off_workload: rails
-    app_workloads: [rails, worker]
+    app_workloads: [rails, worker, mailer]
     additional_workloads: [cache]

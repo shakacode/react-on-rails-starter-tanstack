@@ -1,0 +1,21 @@
+kind: workload
+name: mailer
+spec:
+  type: standard
+  containers:
+    - name: mailer
+      cpu: 50m
+      memory: 64Mi
+      image: "{{APP_IMAGE_LINK}}"
+      command: sh
+      args: ["-c", "trap \"exit 0\" TERM; while :; do sleep 1; done"]
+  defaultOptions:
+    autoscaling:
+      minScale: 1
+      maxScale: 1
+    capacityAI: false
+    timeoutSeconds: 60
+  firewallConfig:
+    external:
+      inboundAllowCIDR: []
+      outboundAllowCIDR: []

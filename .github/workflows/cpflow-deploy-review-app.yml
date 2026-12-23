@@ -46,7 +46,7 @@ jobs:
     uses: shakacode/control-plane-flow/.github/workflows/cpflow-deploy-review-app.yml@35d7b5de86860a02c017c3456fb51b471af338b6
     with:
       # Recovery options are on except for an explicit default-off dispatch.
-      review_app_rollout: ${{ (github.event_name != 'workflow_dispatch' || inputs.rollout) && '{"location":"aws-us-east-2","images":{"rails":"rails","worker":"worker"},"dependencies":["cache"]}' || '' }}
+      review_app_rollout: ${{ (github.event_name != 'workflow_dispatch' || inputs.rollout) && '{"location":"aws-us-east-2","images":{"rails":"rails","worker":"worker","mailer":"mailer"},"dependencies":["cache"]}' || '' }}
     secrets:
       CPLN_TOKEN_STAGING: ${{ secrets.CPLN_TOKEN_STAGING }}
       REVIEW_APP_DOCKER_BUILD_SECRETS: ${{ secrets.REVIEW_APP_DOCKER_BUILD_SECRETS }}
