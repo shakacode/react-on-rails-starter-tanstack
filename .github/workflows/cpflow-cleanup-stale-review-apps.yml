@@ -30,7 +30,7 @@ jobs:
 
   cleanup:
     needs: guard
-    uses: shakacode/control-plane-flow/.github/workflows/cpflow-cleanup-stale-review-apps.yml@47077b62e6c0c03b6acee1c769e04747ebf85b44
+    uses: shakacode/control-plane-flow/.github/workflows/cpflow-cleanup-stale-review-apps.yml@35d7b5de86860a02c017c3456fb51b471af338b6
     with:
       record_stops: ${{ inputs.record_stops }}
     secrets:
